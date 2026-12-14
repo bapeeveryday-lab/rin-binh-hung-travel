@@ -1,0 +1,53 @@
+RIN BÌNH HƯNG TRAVEL – HƯỚNG DẪN ĐƯA WEBSITE LÊN VERCEL
+
+LƯU Ý QUAN TRỌNG
+- Gói này là source website Next.js, chưa phải website đã xuất bản.
+- Không gửi mật khẩu Vercel/GitHub cho bất kỳ ai.
+- Ảnh trong public/photos hiện chưa có trong gói. Muốn có ảnh thật, cần bật quyền xem bằng liên kết cho 5 ảnh Google Drive trong scripts/anh.mjs rồi chạy: npm run anh
+- Form đặt tour chỉ ghi vào Google Sheets khi đã triển khai Apps Script và khai báo CRM_WEBHOOK_URL + CRM_SECRET. Nếu chưa cấu hình, khách vẫn xem website nhưng gửi form sẽ được hướng dẫn gọi/Zalo.
+
+CÁCH DỄ NHẤT: GITHUB + VERCEL
+
+BƯỚC 1 – Đưa source lên GitHub
+1. Giải nén file ZIP này trên máy tính.
+2. Mở thư mục rin (thư mục có package.json, app, data, crm).
+3. Vào https://github.com và đăng nhập.
+4. Chọn New repository, đặt tên rin-binh-hung-travel, để Private hoặc Public tùy bạn, rồi Create repository.
+5. Chọn uploading an existing file hoặc Add file > Upload files.
+6. Kéo TOÀN BỘ nội dung bên trong thư mục rin lên repository (không kéo nguyên thư mục rin lồng thêm một cấp).
+7. Commit changes.
+
+BƯỚC 2 – Kết nối Vercel
+1. Mở https://vercel.com và đăng nhập bằng tài khoản GitHub vừa dùng.
+2. Chọn Add New > Project.
+3. Chọn repository rin-binh-hung-travel > Import.
+4. Framework Preset phải nhận là Next.js; Root Directory để ./
+5. Chưa cần khai báo biến môi trường nếu chỉ muốn xuất bản giao diện trước.
+6. Bấm Deploy và chờ Vercel hoàn tất.
+7. Khi hiện Congratulations, mở tên miền .vercel.app để kiểm tra website.
+
+BƯỚC 3 – Hoàn thiện booking CRM (bắt buộc trước khi chạy quảng cáo nhận booking)
+1. Mở Google Sheet CRM đang dùng cho Rin.
+2. Chọn Tiện ích mở rộng > Apps Script.
+3. Dán nội dung file crm/Code.gs vào Apps Script, lưu lại.
+4. Trong Project Settings > Script Properties, tạo:
+   CRM_SECRET = một chuỗi bí mật dài, ngẫu nhiên
+   NOTIFY_EMAIL = email nhận thông báo booking
+5. Deploy > New deployment > Web app; Execute as: Me; quyền truy cập: Anyone (để website gửi yêu cầu). Sao chép URL /exec.
+6. Trong Vercel: Project > Settings > Environment Variables, thêm:
+   CRM_WEBHOOK_URL = URL /exec vừa sao chép
+   CRM_SECRET = đúng chuỗi CRM_SECRET đã đặt ở Apps Script
+   SITE_URL = https://ten-mien-vercel-cua-ban.vercel.app
+7. Chọn Redeploy để áp dụng biến môi trường.
+8. Gửi một booking thử và kiểm tra tab WebBooking trong Google Sheets.
+
+BƯỚC 4 – Ảnh và tên miền riêng
+- Bật quyền xem bằng liên kết cho các ảnh Drive được liệt kê trong scripts/anh.mjs; tải ảnh về bằng npm run anh rồi upload các file trong public/photos lên GitHub, sau đó Vercel tự deploy lại.
+- Muốn dùng tên miền riêng: Vercel > Project > Settings > Domains > nhập tên miền và làm theo bản ghi DNS Vercel cung cấp.
+
+KIỂM TRA TRƯỚC KHI CHẠY QUẢNG CÁO
+- Rà soát giá tour, ngày khởi hành, số bữa ăn và chính sách trẻ em.
+- Mở thử cả 4 trang tour trên điện thoại.
+- Thử nút gọi điện, Zalo và form đặt tour.
+- Xác nhận booking vào đúng Google Sheet và email nhận thông báo.
+- Yêu cầu đặt tour trên website chưa phải vé/tour đã được xác nhận; nhân viên Rin cần liên hệ xác nhận lại.
